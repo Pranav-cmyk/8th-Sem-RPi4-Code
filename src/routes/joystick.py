@@ -8,7 +8,10 @@ class Joystick:
         self.events = None
 
     def update(self):
-        self.events = get_gamepad()
+        try:
+            self.events = get_gamepad()
+        except Exception as e:
+            print(e)
 
     def get_events(self):
         return [

@@ -19,7 +19,9 @@ async def main():
             actions = joystick.run()
             await ws.send_json(actions)
 
-        except KeyboardInterrupt:
+            response = await ws.recv()
+            print(response)
+        except asyncio.exceptions.CancelledError:
             break
 
     await ws.close()

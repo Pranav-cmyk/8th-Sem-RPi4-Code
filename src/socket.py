@@ -22,6 +22,11 @@ class WebSocketClient:
     async def send_json(self, data: dict):
         await self.send(json.dumps(data))
 
+    async def recv(self) -> str:
+        if self.connection:
+            return await self.connection.recv()
+        return ""
+
     async def close(self):
         if self.connection:
             await self.connection.close()
